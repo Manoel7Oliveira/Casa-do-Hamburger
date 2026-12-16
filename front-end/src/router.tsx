@@ -3,6 +3,7 @@ import Header from "./components/Header.tsx";
 import Home from "./pages/Home.tsx";
 import Login from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
+import PublicRoute from "./components/PublicRoute.tsx";
 
 import { createBrowserRouter, Outlet } from "react-router";
 import Pedidos from "./pages/Pedidos.tsx";
@@ -33,11 +34,19 @@ const router = createBrowserRouter([
 
   {
     path: "/login",
-    element: <Login />,
+    element: (
+      <PublicRoute>
+        <Login />
+      </PublicRoute>
+    ),
   },
   {
     path: "/register",
-    element: <Register />,
+    element: (
+      <PublicRoute>
+        <Register />
+      </PublicRoute>
+    ),
   },
 ]);
 
