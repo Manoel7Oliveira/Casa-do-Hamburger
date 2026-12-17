@@ -13,5 +13,16 @@ model User {
   email String @unique
   password String
   cep String
+  admin Boolean @default(false)
+}
+
+model Product {
+  id String @id @default(cuid(2))
+  name String
+  description String
+  price Int
+  img String
+
+  createdAt DateTime @default(now())  
 }
 
