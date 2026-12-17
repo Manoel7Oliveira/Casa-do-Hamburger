@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Product from "../components/Product";
+import type { ProductType } from "../types/Product";
 
 const Home = () => {
   const [category, setCategory] = useState("Hamburger");
+  const [products, setProducts] = useState<ProductType[]>([]);
 
   const handleChangeCategory = (newCategory: string) => {
     setCategory(newCategory);
@@ -20,6 +22,23 @@ const Home = () => {
       return elementoNaoSelecionado;
     }
   };
+
+  const getProducts = async () => {
+    try {
+      const response = await fetch("http://localhost:4000/get-products");
+
+      const data = await response.json();
+      setProducts(data);
+    } catch (error) {
+      console.log(error);
+      return;
+    }
+  };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    getProducts();
+  }, []);
 
   return (
     <div className="mx-auto w-full px-3 text-white md:w-[737px] md:px-0">
@@ -47,10 +66,16 @@ const Home = () => {
       <p className="mt-2 mb-2 font-bold text-[#F2DAAC] uppercase">{category}</p>
 
       <div className="flex flex-col gap-2 md:gap-3">
-        <Product />
-        <Product />
-        <Product />
-        <Product />
+        {products.map((product) => (
+          <Product
+            key={product.id}
+            id={product.id}
+            name={product.name}
+            description={product.description}
+            price={product.price}
+            img={product.img}
+          />
+        ))}
       </div>
     </div>
   );
